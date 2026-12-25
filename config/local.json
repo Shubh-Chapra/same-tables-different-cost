@@ -1,0 +1,186 @@
+{
+  "_comment": "Open-weight models served with vLLM on a Slurm cluster (nodes: 2x A100 80GB; account limit 2 GPUs; scratch quota ~75 GB free, so models are downloaded, run and deleted one at a time). 'gpus' = tensor-parallel size; serve_and_run.py runs a model only if the job has that many GPUs. Sizes: 14B to 120B, two non-reasoning families and two reasoning families.",
+  "models": [
+    {
+      "id": "Qwen/Qwen2.5-14B-Instruct",
+      "kind": "non_reasoning",
+      "gpus": 1,
+      "max_model_len": 16384,
+      "serve": []
+    },
+    {
+      "id": "microsoft/phi-4",
+      "kind": "non_reasoning",
+      "gpus": 1,
+      "max_model_len": 16384,
+      "serve": []
+    },
+    {
+      "id": "Qwen/Qwen2.5-72B-Instruct-AWQ",
+      "kind": "non_reasoning",
+      "gpus": 1,
+      "max_model_len": 16384,
+      "serve": [],
+      "_note": "4-bit AWQ (~41 GB) because the account's scratch quota is ~75 GB; report as quantized"
+    },
+    {
+      "id": "Qwen/Qwen3-32B",
+      "kind": "qwen3_hybrid",
+      "gpus": 1,
+      "max_model_len": 24576,
+      "serve": [
+        "--reasoning-parser",
+        "qwen3"
+      ]
+    },
+    {
+      "id": "Qwen/Qwen3-32B-AWQ",
+      "kind": "qwen3_hybrid",
+      "gpus": 1,
+      "max_model_len": 24576,
+      "serve": [
+        "--reasoning-parser",
+        "qwen3"
+      ],
+      "_note": "official 4-bit release (~20 GB); the full model (~65 GB) no longer fits the shared scratch quota (Nov 2026). Rerun on every set so Qwen3 comparisons use the same weights; report as quantized"
+    },
+    {
+      "id": "openai/gpt-oss-20b",
+      "kind": "gpt_oss",
+      "gpus": 1,
+      "max_model_len": 24576,
+      "serve": []
+    },
+    {
+      "id": "openai/gpt-oss-120b",
+      "kind": "gpt_oss",
+      "gpus": 1,
+      "max_model_len": 24576,
+      "serve": []
+    },
+    {
+      "id": "casperhansen/llama-3.3-70b-instruct-awq",
+      "kind": "non_reasoning",
+      "gpus": 1,
+      "max_model_len": 16384,
+      "serve": [],
+      "_note": "breadth (Nov 2026): Llama family, 4-bit AWQ of Llama-3.3-70B-Instruct (~40 GB, not gated)"
+    },
+    {
+      "id": "mistralai/Mistral-Small-24B-Instruct-2501",
+      "kind": "non_reasoning",
+      "gpus": 1,
+      "max_model_len": 16384,
+      "serve": [],
+      "_note": "breadth (Nov 2026): Mistral family, bf16 (~47 GB; consolidated.safetensors skipped)"
+    },
+    {
+      "id": "RedHatAI/gemma-3-27b-it-quantized.w4a16",
+      "kind": "non_reasoning",
+      "gpus": 1,
+      "max_model_len": 16384,
+      "serve": [],
+      "_note": "breadth (Nov 2026): Gemma family, 4-bit w4a16 of gemma-3-27b-it (~20 GB, not gated; the Google repo is gated)"
+    },
+    {
+      "id": "microsoft/Phi-4-reasoning",
+      "kind": "always_reasoning",
+      "gpus": 1,
+      "max_model_len": 32768,
+      "serve": [],
+      "_note": "dense 14B reasoning model (different family); substitute for gpt-oss, whose MoE kernels fail to load in vLLM 0.11 here. Added after a technical failure, before seeing any of its results."
+    }
+  ],
+  "modes": {
+    "non_reasoning": {
+      "direct": {
+        "max_tokens": 64,
+        "temperature": 0
+      },
+      "cot": {
+        "max_tokens": 6000,
+        "temperature": 0
+      },
+      "_cot_t07_note": "repeated sampling (ijoin.repeat, Dec 2026): step-by-step prompt sampled at temperature 0.7, because repeating greedy decoding would return the same answer. Run with MODES=cot_t07.",
+      "cot_t07": {
+        "prompt": "cot",
+        "max_tokens": 6000,
+        "temperature": 0.7,
+        "extra_body": {
+          "top_p": 0.95
+        }
+      }
+    },
+    "qwen3_hybrid": {
+      "direct": {
+        "max_tokens": 64,
+        "temperature": 0,
+        "extra_body": {
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          }
+        }
+      },
+      "cot": {
+        "max_tokens": 20000,
+        "temperature": 0.6,
+        "extra_body": {
+          "top_p": 0.95,
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          }
+        }
+      },
+      "_budget_note": "budget forcing (ijoin.run.call_budget): thinking capped at 'budget' tokens, then the answer is read out; same sampling as cot. Run with MODES=b500,b1000,b2000,b4000",
+      "b500": {"prompt": "cot", "budget": 500, "max_tokens": 500, "temperature": 0.6,
+               "extra_body": {"top_p": 0.95, "chat_template_kwargs": {"enable_thinking": true}}},
+      "b1000": {"prompt": "cot", "budget": 1000, "max_tokens": 1000, "temperature": 0.6,
+                "extra_body": {"top_p": 0.95, "chat_template_kwargs": {"enable_thinking": true}}},
+      "b2000": {"prompt": "cot", "budget": 2000, "max_tokens": 2000, "temperature": 0.6,
+                "extra_body": {"top_p": 0.95, "chat_template_kwargs": {"enable_thinking": true}}},
+      "b4000": {"prompt": "cot", "budget": 4000, "max_tokens": 4000, "temperature": 0.6,
+                "extra_body": {"top_p": 0.95, "chat_template_kwargs": {"enable_thinking": true}}},
+      "b3000": {"prompt": "cot", "budget": 3000, "max_tokens": 3000, "temperature": 0.6,
+                "extra_body": {"top_p": 0.95, "chat_template_kwargs": {"enable_thinking": true}}}
+    },
+    "gpt_oss": {
+      "_note": "gpt-oss cannot switch thinking off; 'direct' uses the lowest effort and is reported as such.",
+      "direct": {
+        "max_tokens": 2000,
+        "temperature": 0,
+        "extra_body": {
+          "reasoning_effort": "low"
+        }
+      },
+      "cot": {
+        "max_tokens": 20000,
+        "temperature": 1.0,
+        "extra_body": {
+          "reasoning_effort": "medium"
+        }
+      }
+    },
+    "always_reasoning": {
+      "_note": "thinks before every answer and cannot switch it off; 'direct' = answer-only prompt with thinking still on, reported as such",
+      "direct": {
+        "max_tokens": 8000,
+        "temperature": 0.8,
+        "extra_body": {
+          "top_p": 0.95
+        }
+      },
+      "cot": {
+        "max_tokens": 24000,
+        "temperature": 0.8,
+        "extra_body": {
+          "top_p": 0.95
+        }
+      },
+      "b500": {"prompt": "cot", "budget": 500, "max_tokens": 500, "temperature": 0.8, "extra_body": {"top_p": 0.95}},
+      "b1000": {"prompt": "cot", "budget": 1000, "max_tokens": 1000, "temperature": 0.8, "extra_body": {"top_p": 0.95}},
+      "b2000": {"prompt": "cot", "budget": 2000, "max_tokens": 2000, "temperature": 0.8, "extra_body": {"top_p": 0.95}},
+      "b4000": {"prompt": "cot", "budget": 4000, "max_tokens": 4000, "temperature": 0.8, "extra_body": {"top_p": 0.95}},
+      "b3000": {"prompt": "cot", "budget": 3000, "max_tokens": 3000, "temperature": 0.8, "extra_body": {"top_p": 0.95}}
+    }
+  }
+}

@@ -1,0 +1,4 @@
+model,family,small_side,pairs,prod_ids_low,order_ids_low,prod_ids_high,order_ids_high
+claude-sonnet-5-5,A-balanced,customers,72,8.0,5.0,19.0,4.0
+claude-sonnet-5-5,A-balanced,products,78,9.0,3.0,20.5,4.5
+claude-sonnet-5-5,B-swap,customers,150,10.0,5.0,10.0,3.0

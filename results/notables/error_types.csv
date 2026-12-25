@@ -1,0 +1,7 @@
+cell,twin,wrong,over_pct,=all_city_customers_pct,=drop_city_pct,=drop_second_filter_pct,=rows_not_distinct_pct
+Qwen/Qwen2.5-72B-Instruct-AWQ | direct,high,100,0.0,0.0,0.0,0.0,0.0
+Qwen/Qwen2.5-72B-Instruct-AWQ | direct,low,100,0.0,0.0,0.0,0.0,0.0
+Qwen/Qwen3-32B | direct,high,100,0.0,0.0,0.0,0.0,0.0
+Qwen/Qwen3-32B | direct,low,100,0.0,0.0,0.0,0.0,0.0
+microsoft/Phi-4-reasoning | direct,high,99,6.0606060606060606,0.0,0.0,0.0,1.0101010101010102
+microsoft/Phi-4-reasoning | direct,low,94,10.638297872340425,0.0,2.127659574468085,0.0,0.0

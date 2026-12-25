@@ -1,0 +1,25 @@
+{
+  "family": "A-balanced",
+  "seed": 615,
+  "pairs": 40,
+  "min_ratio": 8.0,
+  "max_ratio": 2.0,
+  "scale": 1,
+  "domain": "shop",
+  "n_customers": 20,
+  "n_products": 15,
+  "n_orders": 120,
+  "q": 4,
+  "f": 3,
+  "n_cities": 5,
+  "n_categories": 4,
+  "n_statuses": 4,
+  "status_frac": 0.4,
+  "alpha": 1.5,
+  "t_min": 2,
+  "t_max": 5,
+  "low_slack": [
+    2,
+    5
+  ]
+}

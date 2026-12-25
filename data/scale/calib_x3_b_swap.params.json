@@ -1,0 +1,23 @@
+{
+  "family": "B-swap",
+  "seed": 331,
+  "pairs": 10,
+  "min_ratio": 8.0,
+  "scale": 3,
+  "n_customers": 60,
+  "n_products": 45,
+  "n_orders": 360,
+  "q": 4,
+  "f": 3,
+  "n_cities": 5,
+  "n_categories": 4,
+  "n_statuses": 4,
+  "status_frac": 0.4,
+  "alpha": 1.5,
+  "t_min": 2,
+  "t_max": 5,
+  "low_slack": [
+    2,
+    5
+  ]
+}

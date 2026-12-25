@@ -1,0 +1,5 @@
+model,mode,pair_type,pairs,acc_low,acc_high,gap_pts,ci_lo,ci_hi,low_only,high_only,mcnemar_p,unparsed_pct,truncated_pct,out_tok_low,out_tok_high,holm_p,passes
+mock/flat,cot,A,200,61.5,59.0,2.5,-7.5,12.5,54,49,0.6936859650244839,0.0,0.0,5.0,5.0,0.6936859650244839,False
+mock/flat,direct,A,200,60.0,69.0,-9.0,-18.5,0.0,36,54,0.07254953219246177,0.0,0.0,5.0,5.0,0.14509906438492354,False
+mock/sensitive,cot,A,200,69.0,28.999999999999996,40.0,32.0,48.0,91,11,7.966829650936098e-17,0.0,0.0,5.0,5.0,3.186731860374439e-16,True
+mock/sensitive,direct,A,200,66.0,27.0,39.0,29.5,48.5,99,21,2.661783496052934e-13,0.0,0.0,5.0,5.0,7.985350488158803e-13,True

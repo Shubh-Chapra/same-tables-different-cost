@@ -1,0 +1,15 @@
+scope,subset,OR_per_doubling,ci_lo,ci_hi,p_boot,p_wald,informative
+all cells,all responses,0.8582493849931675,0.8201826702867796,0.8960608964055703,0.001,1.2279066652354231e-13,1361
+all cells,followed the plan (both versions),0.8582172506983811,0.8202230183924198,0.8958995984443859,0.001,1.496580637194711e-13,1352
+Phi-4-reasoning | cot,all responses,1.0148061774777841,,,,0.8225846455530466,133
+Phi-4-reasoning | cot,followed the plan (both versions),1.0291431563143612,,,,0.6745799478618892,124
+Qwen2.5-72B-Instruct-AWQ | cot,all responses,0.8932097736831234,,,,0.01834143490595186,242
+Qwen2.5-72B-Instruct-AWQ | cot,followed the plan (both versions),0.8932097736831234,,,,0.01834143490595186,242
+Qwen3-32B-AWQ | cot,all responses,0.9341446388329724,,,,0.1948056384848571,222
+Qwen3-32B-AWQ | cot,followed the plan (both versions),0.9341446388329724,,,,0.1948056384848571,222
+gemma-3-27b-it-quantized.w4a16 | cot,all responses,0.7284094295812639,,,,4.700919653544133e-10,259
+gemma-3-27b-it-quantized.w4a16 | cot,followed the plan (both versions),0.7284094295812639,,,,4.700919653544133e-10,259
+llama-3.3-70b-instruct-awq | cot,all responses,0.874483865786828,,,,0.004852795121830011,247
+llama-3.3-70b-instruct-awq | cot,followed the plan (both versions),0.874483865786828,,,,0.004852795121830011,247
+phi-4 | cot,all responses,0.8152783140975876,,,,1.8956607944042858e-05,258
+phi-4 | cot,followed the plan (both versions),0.8152783140975876,,,,1.8956607944042858e-05,258

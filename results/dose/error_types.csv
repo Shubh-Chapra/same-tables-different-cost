@@ -1,0 +1,11 @@
+cell,twin,wrong,over_pct,=all_city_customers_pct,=drop_city_pct,=drop_second_filter_pct,=rows_not_distinct_pct
+Qwen/Qwen2.5-72B-Instruct-AWQ | cot,high,134,75.3731343283582,5.223880597014925,0.0,5.223880597014925,5.223880597014925
+Qwen/Qwen2.5-72B-Instruct-AWQ | cot,low,128,66.40625,2.34375,3.90625,6.25,3.90625
+Qwen/Qwen2.5-72B-Instruct-AWQ | direct,high,172,88.95348837209302,16.86046511627907,1.744186046511628,16.86046511627907,10.465116279069768
+Qwen/Qwen2.5-72B-Instruct-AWQ | direct,low,156,87.17948717948718,16.666666666666664,3.205128205128205,16.666666666666664,9.615384615384617
+Qwen/Qwen3-32B-AWQ | cot,high,35,77.14285714285715,0.0,0.0,0.0,2.857142857142857
+Qwen/Qwen3-32B-AWQ | cot,low,21,61.904761904761905,0.0,0.0,0.0,0.0
+microsoft/Phi-4-reasoning | cot,high,25,44.0,0.0,0.0,0.0,4.0
+microsoft/Phi-4-reasoning | cot,low,12,16.666666666666664,0.0,0.0,0.0,8.333333333333332
+microsoft/Phi-4-reasoning | direct,high,22,31.818181818181817,0.0,0.0,0.0,0.0
+microsoft/Phi-4-reasoning | direct,low,17,11.76470588235294,0.0,0.0,0.0,0.0

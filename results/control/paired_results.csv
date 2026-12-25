@@ -1,0 +1,5 @@
+model,mode,pair_type,pairs,acc_low,acc_high,gap_pts,ci_lo,ci_hi,low_only,high_only,mcnemar_p,unparsed_pct,truncated_pct,out_tok_low,out_tok_high,holm_p,passes
+Qwen/Qwen2.5-72B-Instruct-AWQ,cot,A-pushdown-control,100,52.0,31.0,21.0,8.0,34.0,35,14,0.003801654409748778,0.0,0.0,422.4,1370.8,0.011404963229246334,True
+Qwen/Qwen2.5-72B-Instruct-AWQ,direct,A-pushdown-control,100,11.0,9.0,2.0,-6.0,10.0,9,7,0.803619384765625,0.0,0.0,6.38,6.41,1.0,False
+Qwen/Qwen3-32B,cot,A-pushdown-control,100,94.0,71.0,23.0,13.0,33.0,28,5,6.618769839406013e-05,0.0,0.0,4044.96,5880.74,0.00026475079357624054,True
+Qwen/Qwen3-32B,direct,A-pushdown-control,100,3.0,2.0,1.0,-2.0,5.0,2,1,1.0,0.0,0.0,6.72,6.73,1.0,False

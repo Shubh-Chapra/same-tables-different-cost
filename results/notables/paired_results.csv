@@ -1,0 +1,4 @@
+model,mode,pair_type,split,pairs,acc_low,acc_high,gap_pts,ci_lo,ci_hi,low_only,high_only,mcnemar_p,unparsed_pct,truncated_pct,out_tok_low,out_tok_high,holm_p,passes
+Qwen/Qwen2.5-72B-Instruct-AWQ,direct,A,all,100,0.0,0.0,0.0,0.0,0.0,0,0,1.0,0.0,0.0,6.0,6.0,1.0,False
+Qwen/Qwen3-32B,direct,A,all,100,0.0,0.0,0.0,0.0,0.0,0,0,1.0,0.0,0.0,6.0,6.0,1.0,False
+microsoft/Phi-4-reasoning,direct,A,all,100,6.0,1.0,5.0,1.0,10.0,5,0,0.0625,0.0,0.0,803.53,775.37,0.1875,False

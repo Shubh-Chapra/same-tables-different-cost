@@ -1,0 +1,23 @@
+set,models,pair_type,metric,OR_per_doubling,ci_lo,ci_hi,p,pair_ci_lo,pair_ci_hi,pair_p,informative,modes
+near-miss (shop),"pilot models (72B, Qwen3-32B, Phi-4-r)",A-balanced,M_min,0.800798671699542,0.7090232545859881,0.9044534272295558,0.0003474651816666326,,,,180,all modes
+near-miss (shop),"pilot models (72B, Qwen3-32B, Phi-4-r)",B-swap,M_surface,1.0719878258824123,0.9764473904426986,1.1768764094080884,0.14441046698463345,,,,194,all modes
+near-miss (shop),"pilot models (72B, Qwen3-32B, Phi-4-r)",A-balanced,M_min,0.8588142531762206,0.7381044423953163,0.9992649808001073,0.048894015330511735,,,,111,reasoning/step only
+near-miss (shop),"pilot models (72B, Qwen3-32B, Phi-4-r)",B-swap,M_surface,0.9641519213881553,0.8569798973520221,1.0847266434006257,0.543698535303514,,,,120,reasoning/step only
+near-miss (shop),"all open models, Qwen3 full",A-balanced,M_min,0.8602353193706002,0.7890819639085751,0.9378047383406891,0.0006313431859094151,,,,338,all modes
+near-miss (shop),"all open models, Qwen3 full",B-swap,M_surface,0.9542179672905979,0.8917244536401097,1.0210911289729883,0.17508413964751868,,,,370,all modes
+near-miss (shop),"all open models, Qwen3 full",A-balanced,M_min,0.8983075365897,0.8064160563419487,1.0006700932448662,0.051434914898291516,,,,210,reasoning/step only
+near-miss (shop),"all open models, Qwen3 full",B-swap,M_surface,0.8627389470488087,0.7884681707612637,0.9440057549009873,0.0013061690418187189,,,,220,reasoning/step only
+near-miss (shop),"all open models, Qwen3 AWQ",A-balanced,M_min,0.8667030031500143,0.7954850744081119,0.9442969074286801,0.001074956349781932,,,,339,all modes
+near-miss (shop),"all open models, Qwen3 AWQ",B-swap,M_surface,0.9442058427240347,0.8806198176728047,1.0123831596138932,0.10652571397990153,,,,352,all modes
+near-miss (shop),"all open models, Qwen3 AWQ",A-balanced,M_min,0.9041542399119208,0.8151616781246547,1.0028622682943296,0.05665885089073621,,,,226,reasoning/step only
+near-miss (shop),"all open models, Qwen3 AWQ",B-swap,M_surface,0.8719361324883854,0.7970940360080867,0.9538054292142388,0.002763074154019865,,,,221,reasoning/step only
+school schema,"72B, Qwen3-AWQ, Phi-4-r",A-balanced,M_min,0.8168396705438482,0.7308448132151132,0.9129531130404209,0.0003644082245470962,,,,207,all modes
+school schema,"72B, Qwen3-AWQ, Phi-4-r",B-swap,M_surface,0.8948967358940043,0.8157848694467722,0.9816805850503655,0.01869642691291962,,,,210,all modes
+school schema,"72B, Qwen3-AWQ, Phi-4-r",A-balanced,M_min,0.7755617413106728,0.675930314397107,0.8898787371614552,0.00029108440964758836,,,,139,reasoning/step only
+school schema,"72B, Qwen3-AWQ, Phi-4-r",B-swap,M_surface,0.8178917610735774,0.7273489232089754,0.9197056756208903,0.0007842013498185001,,,,138,reasoning/step only
+table order reversed,"72B, Qwen3-AWQ, Phi-4-r",B-swap-rev,M_surface,0.9266554654127446,0.8415985283631569,1.020308760816628,0.12097229414817211,,,,194,all modes
+table order reversed,"72B, Qwen3-AWQ, Phi-4-r",B-swap-rev,M_surface,0.9447144559240742,0.841416944009836,1.06069340484007,0.33572420848158013,,,,131,reasoning/step only
+table order reversed,"all open models, Qwen3 AWQ",B-swap-rev,M_surface,0.8922439386921739,0.831368122995061,0.9575773043413323,0.0015652134622498415,,,,364,all modes
+table order reversed,"all open models, Qwen3 AWQ",B-swap-rev,M_surface,0.8937757461597917,0.8191608093405313,0.9751871370245335,0.011572412040399466,,,,237,reasoning/step only
+dose (all bands),"72B, Qwen3-AWQ, Phi-4-r",A-balanced,M_min,0.7914028332300461,0.6967095145491699,0.8989664004370966,0.0003205333120930269,,,,248,all modes
+dose (all bands),"72B, Qwen3-AWQ, Phi-4-r",A-balanced,M_min,0.8398100770639938,0.7247811324786784,0.9730950957929071,0.020185024276094005,,,,173,reasoning/step only

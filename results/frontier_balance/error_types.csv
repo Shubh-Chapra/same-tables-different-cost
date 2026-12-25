@@ -1,0 +1,5 @@
+cell,twin,wrong,over_pct,=all_city_customers_pct,=drop_city_pct,=drop_second_filter_pct,=rows_not_distinct_pct
+claude-haiku-5-5 | cot_low,high,1,100.0,0.0,0.0,0.0,0.0
+claude-haiku-5-5 | cot_low,low,1,100.0,,0.0,0.0,
+claude-haiku-5-5 | direct,high,137,43.79562043795621,0.7299270072992701,0.0,0.7299270072992701,2.18978102189781
+claude-haiku-5-5 | direct,low,115,57.391304347826086,4.3478260869565215,0.0,9.565217391304348,6.086956521739131

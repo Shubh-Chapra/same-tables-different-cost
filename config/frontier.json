@@ -1,0 +1,26 @@
+{
+  "_comment": "Claude models via the Claude API (python -m ijoin.run --anthropic --config config/frontier.json). Prices are USD per million tokens from the first-party price list (Oct 2026); thinking tokens bill as output. No temperature is sent: the 5.5 models reject non-default sampling, so decoding is the provider default and runs are not exactly repeatable.",
+  "models": [
+    {"id": "claude-haiku-5-5", "kind": "claude_haiku55", "price": {"in": 0.10, "out": 0.50}},
+    {"id": "claude-sonnet-5-5", "kind": "claude_sonnet55", "price": {"in": 2.00, "out": 10.00}},
+    {"id": "claude-opus-5-5", "kind": "claude_opus55", "price": {"in": 4.00, "out": 20.00}}
+  ],
+  "modes": {
+    "claude_haiku55": {
+      "_note": "thinking disabled in 'direct'; adaptive thinking at high effort plus a step-by-step prompt in 'cot'",
+      "direct": {"max_tokens": 1024, "thinking": {"type": "disabled"}, "est_output_tokens": 15},
+      "cot": {"max_tokens": 16000, "effort": "high", "est_output_tokens": 3000},
+      "cot_low": {"prompt": "cot", "max_tokens": 16000, "effort": "low", "est_output_tokens": 500}
+    },
+    "claude_sonnet55": {
+      "_note": "thinking off in 'direct' via between_tools (disabled is rejected on this model)",
+      "direct": {"max_tokens": 1024, "thinking": {"type": "between_tools"}, "est_output_tokens": 15},
+      "cot": {"max_tokens": 16000, "effort": "high", "est_output_tokens": 3000}
+    },
+    "claude_opus55": {
+      "_note": "thinking cannot be switched off on Opus 5.5; 'direct' = answer-only prompt at the lowest effort, reported as such (as for gpt-oss and Phi-4-reasoning)",
+      "direct": {"max_tokens": 4096, "effort": "low", "est_output_tokens": 300},
+      "cot": {"max_tokens": 16000, "effort": "high", "est_output_tokens": 3000}
+    }
+  }
+}
